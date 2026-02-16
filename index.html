@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLIZZARD-XR · AVIATOR PREDICTOR</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(145deg, #0a0c14 0%, #121826 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .card {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(18, 24, 38, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 2rem;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 200, 0, 0.1) inset;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-align: center;
+            background: linear-gradient(135deg, #FFD966, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.25rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.7rem;
+            letter-spacing: 0.5em;
+            color: #6b7a8f;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            position: absolute;
+            left: 1rem;
+            top: -0.6rem;
+            background: #121826;
+            padding: 0 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #FFA500;
+            text-transform: uppercase;
+            border-left: 2px solid #FFA500;
+            border-right: 2px solid #FFA500;
+            border-radius: 4px;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 165, 0, 0.3);
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            font-size: 1.5rem;
+            font-family: 'Courier New', monospace;
+            color: #b0e57c;
+            text-align: center;
+            letter-spacing: 2px;
+            transition: all 0.2s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #FFA500;
+            box-shadow: 0 0 20px rgba(255, 165, 0, 0.3);
+        }
+
+        .input-group input::placeholder {
+            color: #4a5a6e;
+            font-size: 1rem;
+        }
+
+        button {
+            width: 100%;
+            background: linear-gradient(145deg, #FF8C00, #FF4500);
+            border: none;
+            border-bottom: 4px solid #B22222;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            padding: 1.2rem 0;
+            border-radius: 3rem;
+            margin: 2rem 0 1.5rem;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            box-shadow: 0 10px 20px -5px rgba(255, 69, 0, 0.4);
+            text-transform: uppercase;
+        }
+
+        button:active {
+            transform: translateY(4px);
+            border-bottom-width: 2px;
+        }
+
+        .result-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid #4CAF50;
+            border-radius: 2rem;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.2);
+        }
+
+        .result-label {
+            color: #9bb8da;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .result-value {
+            background: #1e2a3a;
+            padding: 0.6rem 1.8rem;
+            border-radius: 3rem;
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: 'Courier New', monospace;
+            color: #b0e57c;
+            border: 1px solid #4CAF50;
+        }
+
+        .tip-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            border-radius: 3rem;
+            padding: 1rem;
+            color: #FFD700;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 1rem 0;
+        }
+
+        .tip-button:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: #FFD700;
+        }
+
+        .tip-content {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #FFD700;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            color: #FFD700;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            font-family: monospace;
+            white-space: pre-line;
+            margin: 1rem 0;
+        }
+
+        .history {
+            margin-top: 2rem;
+        }
+
+        .history h3 {
+            color: #FFA500;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .history-list {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 1.5rem;
+            padding: 1rem;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1e2a3a;
+            border-radius: 2rem;
+            padding: 0.8rem 1.2rem;
+            margin: 0.5rem 0;
+            border: 1px solid #FFA500;
+            font-family: 'Courier New', monospace;
+        }
+
+        .history-item span:first-child {
+            color: #9bb8da;
+        }
+
+        .history-item span:last-child {
+            color: #b0e57c;
+            font-weight: 700;
+        }
+
+        .clear-btn {
+            color: #ef4444;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        .clear-btn:hover {
+            text-decoration: underline;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #1e2a3a;
+            border-left: 4px solid #FFA500;
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            color: white;
+            box-shadow: 0 10px 30px black;
+            z-index: 1000;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .error-toast { border-left-color: #ef4444; }
+        .success-toast { border-left-color: #4CAF50; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>BLIZZARD-XR 2.0</h1>
+        <div class="subtitle">AVIATOR · B-KUMA</div>
+
+        <!-- HEURE DE DÉPART -->
+        <div class="input-group">
+            <label>HEURE DE DÉPART</label>
+            <input type="text" id="heureInput" placeholder="16:06:00" value="16:06:00" maxlength="8">
+        </div>
+
+        <!-- HEXADÉCIMAL -->
+        <div class="input-group">
+            <label>HEXADÉCIMAL</label>
+            <input type="text" id="hexInput" placeholder="9a0431eab4316" value="9a0431e">
+        </div>
+
+        <!-- BOUTON CALCULER -->
+        <button id="calculerBtn">CALCULER</button>
+
+        <!-- RÉSULTAT -->
+        <div class="result-box">
+            <span class="result-label">PREDICTION</span>
+            <span class="result-value" id="resultat">--:--:--</span>
+        </div>
+
+        <!-- ASTUCE -->
+        <div class="tip-button" id="tipBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+                <path d="M9 18h6"/>
+                <path d="M10 22h4"/>
+            </svg>
+            ASTUCE
+        </div>
+        <div id="tipContent" class="tip-content" style="display: none;">
+            Cote X2 no référence raisina , raiso ny lerany le X2(heur) ary soraty ny numéro hex
+            Exemple : 53a78d62f73e3 dia potsero ny calculer
+            NB: rehefa avance dia ny tsara aza mirisque , auto X3 ny ambony ary auto X5 ou X7 ny ambany rah vao mamelona solde,
+            aza manakatra mise (martingale) rah hita va tara 1minutes mo dia araho arak'izay ,
+            jeux de hasard tsisy garantie fa mi maximiser ny chance nao , mba tsy hifanomezantsiny
+        </div>
+
+        <!-- HISTORIQUE -->
+        <div class="history">
+            <h3>
+                <span>📋</span> HISTORIQUE
+                <span class="clear-btn" id="clearBtn">Effacer</span>
+            </h3>
+            <div class="history-list" id="historyList">
+                <!-- Les historiques seront ajoutés ici -->
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" style="position: fixed; top: 20px; right: 20px; z-index: 9999;"></div>
+
+    <script>
+        // ==================== FONCTIONS DE CALCUL ====================
+        function parseHeure(heureStr) {
+            const match = heureStr.match(/^(\d{1,2}):(\d{2}):(\d{2})$/);
+            if (!match) return null;
+            
+            const h = parseInt(match[1], 10);
+            const m = parseInt(match[2], 10);
+            const s = parseInt(match[3], 10);
+            
+            if (h > 23 || m > 59 || s > 59) return null;
+            return { h, m, s };
+        }
+
+        function extraireChiffres(hex) {
+            return hex.replace(/\D/g, '').split('').map(Number);
+        }
+
+        function formaterHeure(h, m, s) {
+            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function calculerPrediction(heureDepart, hex) {
+            // Parse heure de départ
+            const depart = parseHeure(heureDepart);
+            if (!depart) return null;
+
+            // Extraire les chiffres de l'hexadécimal
+            const chiffres = extraireChiffres(hex);
+            if (chiffres.length < 2) return null;
+
+            // Trier les chiffres
+            const chiffresTries = [...chiffres].sort((a, b) => a - b);
+            
+            // Somme des 2 plus petits chiffres
+            const sommePetits = chiffresTries[0] + chiffresTries[1];
+            
+            // 2 premiers chiffres
+            const deuxPremiers = chiffres[0] * 10 + chiffres[1];
+            
+            // Conversion en minutes/secondes
+            const minutesAjout = Math.floor(deuxPremiers / 60);
+            const secondesAjout = deuxPremiers === 60 ? 0 : deuxPremiers % 60;
+            
+            // Total minutes à ajouter (sommePetits + minutesAjout)
+            const totalMinutesAjout = sommePetits + minutesAjout;
+
+            // Calcul en secondes
+            let totalSecondes = depart.h * 3600 + depart.m * 60 + depart.s;
+            totalSecondes += totalMinutesAjout * 60 + secondesAjout;
+            
+            // Gestion du dépassement 24h
+            totalSecondes = totalSecondes % (24 * 3600);
+            
+            const resultH = Math.floor(totalSecondes / 3600);
+            const resultM = Math.floor((totalSecondes % 3600) / 60);
+            const resultS = totalSecondes % 60;
+
+            return formaterHeure(resultH, resultM, resultS);
+        }
+
+        // ==================== TOAST SYSTEM ====================
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type === 'error' ? 'error-toast' : type === 'success' ? 'success-toast' : ''}`;
+            toast.textContent = message;
+            
+            const container = document.getElementById('toastContainer');
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // ==================== HISTORIQUE ====================
+        let historique = [];
+
+        function ajouterHistorique(heureDepart, hex, resultat) {
+            const id = Date.now() + Math.random().toString(36);
+            historique.unshift({ id, heureDepart, hex, resultat });
+            
+            if (historique.length > 10) {
+                historique = historique.slice(0, 10);
+            }
+            
+            mettreAJourHistorique();
+        }
+
+        function supprimerHistorique(id) {
+            historique = historique.filter(item => item.id !== id);
+            mettreAJourHistorique();
+        }
+
+        function effacerToutHistorique() {
+            historique = [];
+            mettreAJourHistorique();
+        }
+
+        function mettreAJourHistorique() {
+            const historyList = document.getElementById('historyList');
+            
+            if (historique.length === 0) {
+                historyList.innerHTML = '<div style="color: #6b7a8f; text-align: center; padding: 1rem;">Aucune prédiction</div>';
+                return;
+            }
+            
+            historyList.innerHTML = historique.map(item => `
+                <div class="history-item">
+                    <span>${item.heureDepart}</span>
+                    <span>${item.hex.substring(0, 6)}...</span>
+                    <span>→</span>
+                    <span style="color: #b0e57c; font-weight: 700;">${item.resultat}</span>
+                    <span class="clear-btn" style="margin-left: 0.5rem;" onclick="supprimerHistorique('${item.id}')">✕</span>
+                </div>
+            `).join('');
+        }
+
+        // ==================== ÉVÉNEMENTS ====================
+        document.getElementById('calculerBtn').addEventListener('click', () => {
+            const heureDepart = document.getElementById('heureInput').value.trim();
+            const hex = document.getElementById('hexInput').value.trim();
+            
+            if (!heureDepart) {
+                showToast('Veuillez saisir l\'heure de départ', 'error');
+                return;
+            }
+            
+            if (!hex || hex.replace(/\D/g, '').length < 2) {
+                showToast('L\'hexadécimal doit contenir au moins 2 chiffres', 'error');
+                return;
+            }
+            
+            const resultat = calculerPrediction(heureDepart, hex);
+            
+            if (!resultat) {
+                showToast('Format d\'heure invalide (HH:MM:SS)', 'error');
+                return;
+            }
+            
+            document.getElementById('resultat').textContent = resultat;
+            ajouterHistorique(heureDepart, hex, resultat);
+            showToast('Prédiction calculée avec succès!', 'success');
+        });
+
+        // Astuce toggle
+        document.getElementById('tipBtn').addEventListener('click', () => {
+            const tip = document.getElementById('tipContent');
+            tip.style.display = tip.style.display === 'none' ? 'block' : 'none';
+        });
+
+        // Effacer tout
+        document.getElementById('clearBtn').addEventListener('click', () => {
+            effacerToutHistorique();
+            showToast('Historique effacé', 'info');
+        });
+
+        // Initialisation
+        mettreAJourHistorique();
+        
+        // Exemple par défaut
+        window.onload = () => {
+            const resultat = calculerPrediction('16:06:00', '9a0431e');
+            document.getElementById('resultat').textContent = resultat || '--:--:--';
+        };
+    </script>
+</body>
+</html>
